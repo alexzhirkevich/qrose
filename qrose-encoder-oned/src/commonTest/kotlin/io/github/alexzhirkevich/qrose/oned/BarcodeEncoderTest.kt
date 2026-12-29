@@ -14,4 +14,13 @@ class BarcodeEncoderTest {
         assertContentEquals(encoder.encode("04252614"), encoder.encode("0425261"))
         assertContentEquals(encoder.encode("01234531"), encoder.encode("0123453"))
     }
+
+    @Test
+    fun code128HonorsForcedSetWithDefaultOptions() {
+        for (set in Code128Type.entries) {
+            val expected = QroseEncoders.Code128(compact = false, forceCodeSet = set)
+            val encoder = QroseEncoders.Code128(forceCodeSet = set)
+            assertContentEquals(expected.encode("123456"), encoder.encode("123456"))
+        }
+    }
 }
