@@ -77,16 +77,16 @@ internal fun convertUPCEtoUPCA(upce: String): String {
     val lastChar = upceChars[5]
     when (lastChar) {
         '0', '1', '2' -> {
-            result.appendRange(upceChars, 0, 0 + 2)
+            result.appendRange(upceChars, 0, 2)
             result.append(lastChar)
             result.append("0000")
-            result.appendRange(upceChars, 2, 3)
+            result.appendRange(upceChars, 2, 5)
         }
 
         '3' -> {
             result.appendRange(upceChars, 0, 3)
             result.append("00000")
-            result.appendRange(upceChars, 3, 2)
+            result.appendRange(upceChars, 3, 5)
         }
 
         '4' -> {

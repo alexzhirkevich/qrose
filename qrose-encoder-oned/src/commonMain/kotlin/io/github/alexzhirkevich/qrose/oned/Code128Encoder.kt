@@ -16,7 +16,7 @@ internal class Code128Encoder(
     override fun encode(data: String): BooleanArray {
         val forcedCodeSet = check(data, codeSet)
 
-        return if (compact) {
+        return if (compact && codeSet == null) {
             encodeCompact(data)
         } else {
             encodeFast(
